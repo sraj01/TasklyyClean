@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Active state -->
+    <item android:state_selected="true" android:drawable="@drawable/baseline_dashboard_24" />
+
+    <!-- Inactive state -->
+    <item android:drawable="@drawable/inactive_dashboard" />
+</selector>

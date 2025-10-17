@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      Base application theme for DARK mode.
+      This file is used when the device is in dark mode and the app's theme is "System Default".
+      The style name and parent MUST match the one in the main themes.xml file.
+    -->
+    <style name="Theme.Tasklyy" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- CORRECTED: Use distinct colors for your dark theme. -->
+        <item name="colorPrimary">@color/primaryColorDark</item>
+        <item name="colorOnPrimary">@color/black</item>
+
+        <item name="colorSecondary">@color/secondaryColorDark</item>
+        <item name="colorOnSecondary">@color/black</item>
+
+        <!-- Use dark-friendly surface colors -->
+        <item name="colorSurface">#121212</item>
+        <item name="colorOnSurface">@color/white</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+
+    </style>
+</resources>
+    

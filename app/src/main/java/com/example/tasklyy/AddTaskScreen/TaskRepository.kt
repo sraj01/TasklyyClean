@@ -25,6 +25,9 @@ class TaskRepository @Inject constructor(private val taskDao: TaskDao) {
     suspend fun updateTask(task: Task) {
         taskDao.updateTask(task)
     }
+    suspend fun getAllTasksList(): List<Task> {
+        return taskDao.getAllTasksList()
+    }
 
     suspend fun deleteTask(task: Task) {
         taskDao.deleteTask(task)

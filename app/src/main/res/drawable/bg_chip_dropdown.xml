@@ -1,0 +1,8 @@
+<!-- res/drawable/bg_chip_dropdown.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Change the color to match your app's theme for chips -->
+    <solid android:color="?attr/colorSurfaceContainerLowest" />
+    <corners android:radius="18dp" />
+    <stroke android:width="1dp" android:color="?attr/colorOutline" />
+</shape>

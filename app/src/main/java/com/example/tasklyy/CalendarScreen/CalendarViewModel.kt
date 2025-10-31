@@ -1,6 +1,7 @@
 package com.example.tasklyy.CalendarScreen
 
 import android.os.Build
+import android.app.Application
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -19,6 +20,7 @@ import javax.inject.Inject
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
     private val taskRepository: TaskRepository
+
 ) : ViewModel() {
 
     private val allTasks: LiveData<List<Task>> = taskRepository.getAllTasks()
@@ -38,8 +40,13 @@ class CalendarViewModel @Inject constructor(
         }
     }
 
-    private val _selectedDate = MutableLiveData<Any?>(null)
-
+    private val _selectedDate = MutableLiveData<Any?>(
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            LocalDate.now()
+        } else {
+            java.util.Date()
+        }
+    )
     val tasksForSelectedDay: LiveData<List<Task>> = _selectedDate.switchMap { selected ->
         allTasks.map { tasks ->
             if (selected == null) {
@@ -59,6 +66,10 @@ class CalendarViewModel @Inject constructor(
     }
 
     fun selectDate(date: Any?) {
-        _selectedDate.value = date
+        if (_selectedDate.value == date) {
+            _selectedDate.value = null
+        } else {
+            _selectedDate.value = date
+        }
     }
 }

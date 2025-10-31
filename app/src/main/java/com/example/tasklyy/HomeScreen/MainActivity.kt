@@ -1,6 +1,8 @@
 package com.example.tasklyy.HomeScreen
 
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -10,6 +12,7 @@ import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.ui.semantics.text
 import androidx.core.net.toUri
 import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
@@ -17,6 +20,8 @@ import androidx.fragment.app.FragmentManager
 import com.example.tasklyy.R
 import com.example.tasklyy.Utils.GoogleSignInUtils
 import com.example.tasklyy.databinding.ActivityMainBinding
+// Dialog builder is no longer needed
+// import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.navigation.NavigationView
 import dagger.hilt.android.AndroidEntryPoint
@@ -67,9 +72,22 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (savedInstanceState == null) {
             binding.bottomNavigation.selectedItemId = R.id.fragment_board
         }
+
+        setupVersionTextInDrawer()    }
+
+
+    private fun setupVersionTextInDrawer() {
+        try {
+            // Correctly find the TextView within the entire NavigationView
+            val versionTextView = binding.navigationDrawer.findViewById<TextView>(R.id.tv_app_version_main)
+            val packageInfo = packageManager.getPackageInfo(packageName, 0)
+            versionTextView.text = packageInfo.versionName
+        } catch (e: PackageManager.NameNotFoundException) {
+            e.printStackTrace()
+            // Correctly find the TextView for the error case as well
+            binding.navigationDrawer.findViewById<TextView>(R.id.tv_app_version_main)?.text = "N/A"
+        }
     }
-
-
     private fun setupFragments() {
         Log.d(TAG, "setupFragments: STARTING")
         fragmentManager.beginTransaction().apply {
@@ -160,16 +178,28 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.user_signOut) {
-            binding.drawerlayout.closeDrawer(GravityCompat.START)
-            Handler(Looper.getMainLooper()).postDelayed({
-                GoogleSignInUtils.signOutUser(this)
-            }, 250)
-            return true
+        when (item.itemId) {
+            R.id.user_signOut -> {
+                binding.drawerlayout.closeDrawer(GravityCompat.START)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    GoogleSignInUtils.signOutUser(this)
+                }, 250)
+                return true
+            }
+
+/*
+            R.id.nav_app_version -> {
+                return true
+            }
+*/
         }
+
         binding.drawerlayout.closeDrawer(GravityCompat.START)
         return true
     }
+
+
+
 
     override fun onBackPressed() {
         if (binding.drawerlayout.isDrawerOpen(GravityCompat.START)) {

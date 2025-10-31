@@ -30,7 +30,7 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     fun getTaskById(taskId: Int): LiveData<Task?>
 
-    @Update // Add this for updating tasks
+    @Update
     suspend fun updateTask(task: Task)
 
     @Delete
@@ -42,9 +42,29 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE task_due_date < :date AND task_status <> 'Done'")
     suspend fun getOverdueTasks(date: String): List<Task>
 
+    @Query("SELECT DISTINCT task_status FROM tasks WHERE task_status IS NOT NULL AND task_status != ''")
+    fun getDistinctStatuses(): LiveData<List<String>>
+
+    @Query("SELECT DISTINCT task_priority FROM tasks WHERE task_priority  IS NOT NULL AND task_priority != ''")
+    fun getDistinctPriorities(): LiveData<List<Int>>
+
+    @Query("SELECT DISTINCT assigneeId FROM tasks WHERE assigneeId != -1") // Assuming 0 is 'Unassigned'
+    fun getDistinctAssigneeIds(): LiveData<List<Int>>
+
+
+    @Query("SELECT * FROM tasks")
+    suspend fun getAllTasksList(): List<Task>
+
+    @Query("SELECT * FROM tasks WHERE task_due_date BETWEEN :startDate AND :endDate")
+    fun getTasksWithinDateRange(startDate: String, endDate: String): LiveData<List<Task>>
+
+    @Query("SELECT task_due_date FROM tasks LIMIT 5")
+    suspend fun getSampleDates(): List<String>
+
+
     /*@Query("SELECT * FROM tasks WHERE task_status = :taskStatus = 'todo' ")
-    fun getTasksByInProgress(taskStatus: String): List<Task>
+      fun getTasksByInProgress(taskStatus: String): List<Task>
 
     @Query("SELECT * FROM tasks WHERE task_status = :taskStatus ")
-    fun getTasksByDone(taskStatus: String): List<Task>*/
+     fun getTasksByDone(taskStatus: String): List<Task>*/
 }

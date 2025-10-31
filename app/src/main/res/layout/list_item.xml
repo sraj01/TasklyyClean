@@ -5,17 +5,21 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
     app:cardCornerRadius="12dp"
     app:cardElevation="2dp"
+    app:strokeColor="@color/card_stroke_light"
+    app:strokeWidth="1dp"
     app:cardUseCompatPadding="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="12dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
         <!-- Task Title -->
         <TextView
@@ -25,8 +29,9 @@
             android:layout_marginEnd="12dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="?attr/textAppearanceSubtitle1"
+            android:textAppearance="?attr/textAppearanceBody1"
             android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
             app:layout_constraintEnd_toStartOf="@+id/task_date"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -37,11 +42,11 @@
             android:id="@+id/task_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceCaption"
+            android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="?android:attr/textColorSecondary"
             app:layout_constraintBaseline_toBaselineOf="@+id/task_title"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:text="10/09/2025" />
+            tools:text="2025/10/29" />
 
         <!-- Status Chip -->
         <com.google.android.material.chip.Chip
@@ -49,14 +54,15 @@
             style="@style/Widget.MaterialComponents.Chip.Action"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:clickable="false"
             android:textAppearance="?attr/textAppearanceCaption"
-            android:textColor="#303F9F"
-            app:chipBackgroundColor="#E3F2FD"
+            app:chipCornerRadius="8dp"
             app:chipMinHeight="28dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/task_title"
+            tools:chipBackgroundColor="@color/soft_blue_background"
+            tools:textColor="@color/soft_blue_text"
             tools:text="InProgress" />
 
         <!-- Priority Chip -->
@@ -64,20 +70,19 @@
             android:id="@+id/chip_task_priority"
             style="@style/Widget.MaterialComponents.Chip.Action"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginStart="8dp"
             android:clickable="false"
             android:textAppearance="?attr/textAppearanceCaption"
-            android:textColor="#D32F2F"
-            app:chipBackgroundColor="#FFEBEE"
-            app:chipIcon="@drawable/outline_keyboard_arrow_up_24"
-            app:chipIconSize="14dp"
-            app:chipMinHeight="28dp"
-            app:iconStartPadding="6dp"
+            app:chipCornerRadius="8dp"
+            app:chipIconSize="16dp"
             app:layout_constraintBottom_toBottomOf="@+id/chip_task_status"
             app:layout_constraintStart_toEndOf="@+id/chip_task_status"
             app:layout_constraintTop_toTopOf="@+id/chip_task_status"
-            tools:text="High" />
+            tools:chipBackgroundColor="@color/soft_red_background"
+            tools:chipIcon="@drawable/outline_keyboard_arrow_up_24"
+            tools:text="High"
+            tools:textColor="@color/soft_red_text" />
 
         <!-- Assignee Name -->
         <TextView
@@ -86,7 +91,6 @@
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="?android:attr/textColorSecondary"
-            android:textStyle="italic"
             app:layout_constraintBottom_toBottomOf="@+id/chip_task_priority"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/chip_task_priority"

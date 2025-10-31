@@ -12,6 +12,7 @@ import com.example.tasklyy.R
 import com.example.tasklyy.databinding.CalendarDayLayoutBinding
 import java.time.LocalDate
 
+
 @RequiresApi(Build.VERSION_CODES.O)
 class CalendarAdapter(
     private val onDateClick: (LocalDate?) -> Unit
@@ -19,7 +20,7 @@ class CalendarAdapter(
 
     private val days = mutableListOf<LocalDate?>()
     private var daysWithTasks = setOf<LocalDate>()
-    var selectedDate: LocalDate? = null
+    var selectedDate: LocalDate? = LocalDate.now()
     private val today: LocalDate = LocalDate.now()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DayViewHolder {
@@ -51,8 +52,7 @@ class CalendarAdapter(
             binding.root.setOnClickListener {
                 days.getOrNull(adapterPosition)?.let { date ->
                     val newSelectedDate = if (selectedDate == date) null else date
-                    onDateClick(newSelectedDate)
-                }
+                    onDateClick(newSelectedDate)                }
             }
         }
 
@@ -61,7 +61,7 @@ class CalendarAdapter(
             binding.dayHasTaskIndicator.isVisible = date != null && daysWithTasks.contains(date)
 
             binding.calendarDayText.background = null
-            binding.calendarDayText.setTextColor(ContextCompat.getColor(itemView.context, android.R.color.tertiary_text_light))
+            binding.calendarDayText.setTextColor(ContextCompat.getColor(itemView.context, android.R.color.primary_text_light))
 
             if (date != null) {
                 when {

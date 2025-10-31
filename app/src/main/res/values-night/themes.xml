@@ -1,23 +1,27 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<!-- res/values-night/themes.xml -->
+<resources>
     <!--
       Base application theme for DARK mode.
-      This file is used when the device is in dark mode and the app's theme is "System Default".
-      The style name and parent MUST match the one in the main themes.xml file.
     -->
-    <style name="Theme.Tasklyy" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- CORRECTED: Use distinct colors for your dark theme. -->
-        <item name="colorPrimary">@color/primaryColorDark</item>
-        <item name="colorOnPrimary">@color/black</item>
+    <style name="Theme.Tasklyy" parent="Theme.Material3.DayNight.NoActionBar">        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/light_muted_blue</item>
+        <item name="colorOnPrimary">@color/dark_on_primary</item>
 
-        <item name="colorSecondary">@color/secondaryColorDark</item>
-        <item name="colorOnSecondary">@color/black</item>
+        <!-- Secondary brand color for FABs, highlights. -->
+        <item name="colorSecondary">@color/light_slate_gray</item>
+        <item name="colorOnSecondary">@color/dark_on_primary</item>
 
-        <!-- Use dark-friendly surface colors -->
-        <item name="colorSurface">#121212</item>
-        <item name="colorOnSurface">@color/white</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/dark_surface</item>
 
-        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <!-- Default surface and background colors. -->
+        <item name="android:colorBackground">@color/dark_surface</item>
+        <item name="colorSurface">@color/dark_surface</item>
 
+        <!-- Default text color on surfaces. -->
+        <item name="colorOnSurface">@color/dark_theme_text</item>
+
+        <!-- Custom attribute for due date text color -->
+        <item name="dueDateColor">@color/white</item>
     </style>
 </resources>
-    

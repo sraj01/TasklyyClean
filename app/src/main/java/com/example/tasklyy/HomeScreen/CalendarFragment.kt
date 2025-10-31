@@ -68,9 +68,11 @@ class CalendarFragment : Fragment() {
 
         calendarAdapter = CalendarAdapter { date ->
             viewModel.selectDate(date)
+/*
             calendarAdapter?.selectedDate = date
 
             calendarAdapter?.notifyDataSetChanged()
+*/
         }.also {
             binding.rvCalendar.adapter = it
         }
@@ -127,8 +129,8 @@ class CalendarFragment : Fragment() {
             val cal = Calendar.getInstance().apply {
                 set(year, month, dayOfMonth)
             }
-            viewModel.selectDate(cal.time)
-        }
+
+            viewModel.selectDate(Calendar.getInstance().time)        }
     }
 
 
@@ -143,6 +145,24 @@ class CalendarFragment : Fragment() {
             taskAdapter.submitList(tasks)
 
             binding.rvTasksForDay.isVisible = tasks.isNotEmpty()
+
+/*
+            binding.tvNoTasks.isVisible = tasks.isEmpty()
+*/
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val newSelectedDate = (viewModel.tasksForSelectedDay.value?.firstOrNull()?.dueDate)?.let {
+                    try {
+                        LocalDate.parse(it, DateTimeFormatter.ofPattern("yyyy/MM/dd"))
+                    } catch (e: Exception) {
+                        null
+                    }
+                }
+                if(calendarAdapter?.selectedDate != newSelectedDate) {
+                    calendarAdapter?.selectedDate = newSelectedDate
+                    calendarAdapter?.notifyDataSetChanged()
+                }
+            }
 /*
             binding.tvSelectedDayTasksTitle.isVisible = tasks.isNotEmpty()
 */

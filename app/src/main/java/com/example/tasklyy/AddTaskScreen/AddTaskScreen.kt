@@ -68,6 +68,8 @@ class AddTaskScreen : AppCompatActivity() {
         binding = AddTaskScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setSupportActionBar(binding.toolbarAddTask)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setupPriorityRadioGroup()
         setupStatusSpinner()
         setupAssigneeSpinner()
@@ -78,6 +80,10 @@ class AddTaskScreen : AppCompatActivity() {
 
     }
 
+      override fun onSupportNavigateUp(): Boolean {
+               onBackPressedDispatcher.onBackPressed()
+               return true
+    }
     private fun updateLocationUI() {
 
         if (selectedAddress != null || selectedTitle != null) {
@@ -92,6 +98,8 @@ class AddTaskScreen : AppCompatActivity() {
             binding.btnSelectLocation.text = getString(R.string.select_location)
         }
     }
+
+
     private fun setupPriorityRadioGroup() {
         binding.rgPriority.check(R.id.rbMedium)
         binding.rgPriority.setOnCheckedChangeListener { _, checkedId ->

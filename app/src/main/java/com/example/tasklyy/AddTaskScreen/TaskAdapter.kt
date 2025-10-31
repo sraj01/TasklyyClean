@@ -13,6 +13,9 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import kotlin.collections.get
+import android.util.TypedValue
+import android.content.Context
+
 
 class TaskAdapter(
     initialList: List<Task>,
@@ -32,59 +35,70 @@ class TaskAdapter(
                 taskTitle.text = task.title
                 taskDate.text = task.dueDate
                 userAssignee.text = userMap[task.assigneeId] ?: context.getString(R.string.unassigned)
+
+                // --- Overdue Date Coloring ---
                 val sdf = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
                 try {
                     val dueDate = sdf.parse(task.dueDate)
-
                     val today = Calendar.getInstance().apply {
-                        set(Calendar.HOUR_OF_DAY, 0)
-                        set(Calendar.MINUTE, 0)
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
+                        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
                     }.time
 
                     if (dueDate != null && dueDate.before(today) && task.taskStatus != "Done") {
-                        taskDate.setTextColor(ContextCompat.getColor(context, R.color.red))
+                        taskDate.setTextColor(ContextCompat.getColor(context, R.color.soft_red_text))
                     } else {
-                        taskDate.setTextColor(ContextCompat.getColor(context, R.color.green))
-                    }
+                        taskDate.setTextColor(getThemeColor(context, R.attr.dueDateColor))                    }
                 } catch (e: Exception) {
-                    taskDate.setTextColor(ContextCompat.getColor(context, R.color.white))
+                    taskDate.setTextColor(ContextCompat.getColor(context, android.R.color.secondary_text_light))
                 }
 
                 chipTaskStatus.text = task.taskStatus
-                chipTaskStatus.setChipBackgroundColorResource(android.R.color.transparent)
                 when (task.taskStatus) {
-                    "Todo" -> chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.red))
-                    "InProgress" -> chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.blue))
-                    "Done" -> chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.green))
-                    else -> chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.black))
+                    "Todo" -> {
+                        chipTaskStatus.setChipBackgroundColorResource(R.color.soft_red_background)
+                        chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.soft_red_text))
+                    }
+                    "InProgress" -> {
+                        chipTaskStatus.setChipBackgroundColorResource(R.color.soft_blue_background)
+                        chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.soft_blue_text))
+                    }
+                    "Done" -> {
+                        chipTaskStatus.setChipBackgroundColorResource(R.color.soft_green_background)
+                        chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.soft_green_text))
+                    }
+                    else -> {
+                        chipTaskStatus.setChipBackgroundColorResource(R.color.grey)
+                        chipTaskStatus.setTextColor(ContextCompat.getColor(context, R.color.grey))
+                    }
                 }
 
-                chipTaskPriority.setChipBackgroundColorResource(android.R.color.transparent)
                 when (task.taskPriority) {
                     0 -> { // High
                         chipTaskPriority.text = context.getString(R.string.priority_high)
+                        chipTaskPriority.setChipBackgroundColorResource(R.color.soft_red_background)
+                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.soft_red_text))
                         chipTaskPriority.setChipIconResource(R.drawable.outline_keyboard_arrow_up_24)
-                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.red))
-                        chipTaskPriority.setChipIconTintResource(R.color.red) // Also tint the icon
+                        chipTaskPriority.setChipIconTintResource(R.color.soft_red_text)
                     }
                     1 -> { // Medium
                         chipTaskPriority.text = context.getString(R.string.priority_medium)
+                        chipTaskPriority.setChipBackgroundColorResource(R.color.soft_orange_background)
+                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.soft_orange_text))
                         chipTaskPriority.setChipIconResource(R.drawable.outline_equal_24)
-                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.orange))
-                        chipTaskPriority.setChipIconTintResource(R.color.orange) // Also tint the icon
+                        chipTaskPriority.setChipIconTintResource(R.color.soft_orange_text)
                     }
                     2 -> { // Low
                         chipTaskPriority.text = context.getString(R.string.priority_low)
+                        chipTaskPriority.setChipBackgroundColorResource(R.color.soft_green_background)
+                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.soft_green_text))
                         chipTaskPriority.setChipIconResource(R.drawable.outline_keyboard_arrow_down_24)
-                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.green))
-                        chipTaskPriority.setChipIconTintResource(R.color.green) // Also tint the icon
+                        chipTaskPriority.setChipIconTintResource(R.color.soft_green_text)
                     }
                     else -> {
                         chipTaskPriority.text = context.getString(R.string.priority_unknown)
                         chipTaskPriority.chipIcon = null
-                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.black))
+                        chipTaskPriority.setChipBackgroundColorResource(R.color.grey)
+                        chipTaskPriority.setTextColor(ContextCompat.getColor(context, R.color.grey))
                     }
                 }
 
@@ -117,6 +131,11 @@ class TaskAdapter(
         notifyDataSetChanged()
     }
 
+    private fun getThemeColor(context: Context, colorAttr: Int): Int {
+        val typedValue = TypedValue()
+        context.theme.resolveAttribute(colorAttr, typedValue, true)
+        return typedValue.data
+    }
     override fun getFilter(): Filter {
         return object : Filter() {
             override fun performFiltering(constraint: CharSequence?): FilterResults {

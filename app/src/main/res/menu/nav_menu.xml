@@ -20,7 +20,6 @@
     android:title="@string/dashboard_nav"
     android:icon="@drawable/baseline_dashboard_24"/>
 
-
     </group>
 
 
